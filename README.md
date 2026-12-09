@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.jpg" alt="Better Crunchyroll" width="100%">
+  <img src="docs/banner-en.jpg" alt="Better Crunchyroll" width="100%">
 </p>
 
 <p align="center">
