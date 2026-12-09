@@ -3,43 +3,45 @@
 </p>
 
 <p align="center">
-  Extension Chrome qui rend la Watchlist, les Crunchylists et l'historique de crunchyroll.com enfin pratiques.
+  A Chrome extension that makes the Watchlist, Crunchylists and history of crunchyroll.com actually usable.
 </p>
 
-## Avant / après
+## Before / after
 
-| Avant                       | Après                     |
+| Before                      | After                     |
 | --------------------------- | ------------------------- |
-| ![Avant](docs/before.jpg)   | ![Après](docs/after.jpg)  |
+| ![Before](docs/before.jpg)  | ![After](docs/after.jpg)  |
 
-## Ce que ça ajoute
+## What it adds
 
-- 🎙 **Ta langue audio** (celle de ton profil), filtre VF en un clic
-- ⭐ **Notes Crunchyroll + AniList** colorées, partout sur le site
-- 📺 **Deux historiques** : par épisode ou par série
-- ✨ **Pépites IA** : ton IA (Claude, ChatGPT, Gemini…) choisit des animés pour toi et les range dans une Crunchylist
-- 🗂 Filtres, tris, glisser-déposer, actions groupées
+- 🎙 **Your audio language** (from your profile), dubbed-only filter in one click
+- ⭐ **Crunchyroll + AniList ratings**, color-coded, all over the site
+- 📺 **Two histories**: by episode or by show
+- ✨ **AI picks**: your own AI (Claude, ChatGPT, Gemini...) finds shows for you and adds them to a Crunchylist
+- 🗂 Filters, sorts, drag and drop, bulk actions
 
-| Historique                         | Pépites IA                     |
-| ---------------------------------- | ------------------------------ |
-| ![Historique](docs/history.jpg)    | ![Pépites IA](docs/picks.jpg)  |
+| History                         | AI picks                     |
+| ------------------------------- | ---------------------------- |
+| ![History](docs/history.jpg)    | ![AI picks](docs/picks.jpg)  |
 
-**Les notes, aussi sur les pages du site :**
+**Ratings on the site's own pages too:**
 
-![Notes sur les cartes](docs/cards.jpg)
+![Ratings on cards](docs/cards.jpg)
 
-## Installer
+> The interface is in French for now.
+
+## Install
 
 ```sh
 pnpm install && pnpm build
 ```
 
-`chrome://extensions` > **Mode développeur** > **Charger l'extension non empaquetée** > `apps/extension/dist/chrome-mv3`.
+`chrome://extensions` > **Developer mode** > **Load unpacked** > `apps/extension/dist/chrome-mv3`.
 
-## Vie privée
+## Privacy
 
-Aucun serveur, aucun tracking. Ta session Crunchyroll ne quitte jamais la page. AniList ne reçoit que les titres affichés
-(désactivable).
+No server, no tracking. Your Crunchyroll session never leaves the page. AniList only gets the titles on screen
+(can be turned off).
 
-<sub>Extensions compagnons : [PROTOCOL.md](./PROTOCOL.md). Dev : `pnpm dev`, `pnpm lint && pnpm typecheck && pnpm test`.
-Non affilié à Crunchyroll. Bannière : illustration originale générée par IA. Licence [MIT](./LICENSE).</sub>
+<sub>Companion extensions: [PROTOCOL.md](./PROTOCOL.md). Dev: `pnpm dev`, `pnpm lint && pnpm typecheck && pnpm test`.
+Not affiliated with Crunchyroll. Banner: original AI-generated illustration. [MIT](./LICENSE) license.</sub>
