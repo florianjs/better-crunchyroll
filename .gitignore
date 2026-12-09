@@ -1,0 +1,9 @@
+node_modules
+dist
+.output
+.wxt
+*.zip
+.DS_Store
+.env*
+.ignore/
+CLAUDE.md

@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+/* consumed from another project (node_modules): scan our own components */
+@source './components';
+
+/*
+ * Crunchyroll's own look, measured on crunchyroll.com (Dec 2026): DM Sans, pure black, #272727 panels and menus,
+ * #414141 separators, greys #8c8c8c / #bbb, brand orange #ff640a. The view must feel native.
+ */
+@theme {
+  --font-sans: DMSans, 'Helvetica Neue', helvetica, sans-serif;
+  --color-cr: #ff640a;
+  --color-cr-bg: #000000;
+  --color-cr-panel: #272727;
+  --color-cr-hover: #3a3a3a;
+  --color-cr-line: #414141;
+  --color-cr-muted: #8c8c8c;
+  --color-cr-soft: #bbbbbb;
+}
+
+/*
+ * Tailwind v4 declares the defaults of its utility variables with @property, which is ignored inside a shadow root:
+ * without these fallbacks `border` draws nothing and shadows / rings / transforms are invalid.
+ */
+@layer base {
+  :host,
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    --tw-border-style: solid;
+    --tw-outline-style: solid;
+    --tw-translate-x: 0;
+    --tw-translate-y: 0;
+    --tw-translate-z: 0;
+    --tw-scale-x: 1;
+    --tw-scale-y: 1;
+    --tw-scale-z: 1;
+    --tw-space-x-reverse: 0;
+    --tw-space-y-reverse: 0;
+    --tw-divide-x-reverse: 0;
+    --tw-divide-y-reverse: 0;
+    --tw-shadow: 0 0 #0000;
+    --tw-inset-shadow: 0 0 #0000;
+    --tw-ring-shadow: 0 0 #0000;
+    --tw-inset-ring-shadow: 0 0 #0000;
+    --tw-ring-offset-shadow: 0 0 #0000;
+    --tw-ring-offset-width: 0px;
+    --tw-ring-offset-color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cr);
+    outline-offset: 2px;
+  }
+
+  /* stroke icons: `fill-current` really fills them */
+  svg.fill-current path {
+    fill: currentColor;
+  }
+}
+
+/*
+ * WXT resets the host with `:host { all: initial !important }`, which also beats inline styles: a more specific
+ * :host() rule places the view under the Crunchyroll top bar (60px), above the native page.
+ */
+:host([data-bcr-view]) {
+  position: fixed !important;
+  inset: 60px 0 0 0 !important;
+  z-index: 99 !important;
+  display: block !important;
+  color-scheme: dark;
+}
+
+/* "EFFACER L'HISTORIQUE", "LES + ANCIENS", "FILTRER": Crunchyroll's text actions. */
+@utility cta {
+  @apply inline-flex items-center gap-2 text-sm leading-5 font-bold text-cr-muted uppercase transition-colors hover:text-white disabled:pointer-events-none disabled:opacity-40;
+}
+
+@utility cta-brand {
+  @apply cta text-cr hover:text-[#ff8a47];
+}
+
+/* "À suivre E1": the orange pill. */
+@utility btn-cr {
+  @apply inline-flex h-10 items-center gap-2 rounded-full bg-cr px-5 text-sm font-bold text-black transition-colors hover:bg-[#ff8a47] disabled:opacity-40;
+}
+
+@utility icon-cr {
+  @apply inline-flex size-9 shrink-0 items-center justify-center text-cr-muted transition-colors hover:text-white disabled:pointer-events-none disabled:opacity-30;
+}
+
+/* Dropdown trigger and native selects, as the episode sort menu of a series page. */
+@utility trigger-cr {
+  @apply cursor-pointer appearance-none bg-transparent py-2 pr-7 pl-3 text-sm font-bold text-cr-muted uppercase transition-colors hover:bg-cr-panel hover:text-white focus:bg-cr-panel focus:text-white;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238c8c8c'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 4px center;
+  background-size: 20px;
+}
+
+@utility menu-cr {
+  @apply absolute z-50 bg-cr-panel py-2 text-base text-white shadow-[0_8px_24px_rgba(0,0,0,0.6)];
+}
+
+@utility menu-item-cr {
+  @apply flex w-full items-center gap-3 px-5 py-2.5 text-left transition-colors hover:bg-cr-hover disabled:opacity-40;
+}
+
+/* The search field of the site: no box, a bottom line. */
+@utility input-cr {
+  @apply border-0 border-b-2 border-cr-line bg-transparent px-1 py-2 text-base text-white placeholder:text-cr-muted focus:border-cr focus:outline-none;
+}
+
+@utility check-cr {
+  @apply flex size-[18px] shrink-0 items-center justify-center border-2 border-cr-muted text-transparent transition-colors;
+}
+
+@utility check-cr-on {
+  @apply check-cr border-cr bg-cr text-black;
+}
+
+/* horizontal rails (Crunchylists) scroll without a visible bar */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
