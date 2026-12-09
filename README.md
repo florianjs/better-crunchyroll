@@ -3,6 +3,12 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/florianjs/better-crunchyroll/releases/latest"><img src="https://img.shields.io/github/v/release/florianjs/better-crunchyroll?color=ff640a" alt="Release"></a>
+  <img src="https://img.shields.io/badge/Chrome-MV3-ff640a" alt="Chrome MV3">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-ff640a" alt="MIT"></a>
+</p>
+
+<p align="center">
   A Chrome extension that makes the Watchlist, Crunchylists and history of crunchyroll.com actually usable.
 </p>
 
@@ -32,11 +38,10 @@
 
 ## Install
 
-```sh
-pnpm install && pnpm build
-```
+1. Download the zip from the [latest release](https://github.com/florianjs/better-crunchyroll/releases/latest) and unzip it
+2. `chrome://extensions` > **Developer mode** > **Load unpacked** > the unzipped folder
 
-`chrome://extensions` > **Developer mode** > **Load unpacked** > `apps/extension/dist/chrome-mv3`.
+From source: `pnpm install && pnpm build`, then load `apps/extension/dist/chrome-mv3`.
 
 ## Privacy
 
